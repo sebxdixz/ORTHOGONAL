@@ -1,0 +1,80 @@
+# ============================================
+# PROCTOR API - Docker Compose (Development)
+# ============================================
+
+version: '3.8'
+
+services:
+  # ==================== API ====================
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: proctor-api
+    ports:
+      - "8000:8000"
+    environment:
+      - PROCTOR_ENV=development
+      - PROCTOR_LOG_LEVEL=DEBUG
+      - PROCTOR_LOG_FORMAT=console
+      - DATABASE_URL=postgresql+asyncpg://postgres:postgres@postgres:5432/proctor
+      - REDIS_URL=redis://redis:6379/0
+      - ADMIN_API_KEY=pk_admin_development_key_12345
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - ./src:/app/src:ro
+      - ./app:/app/app:ro
+    networks:
+      - proctor-network
+    restart: unless-stopped
+
+  # ==================== PostgreSQL ====================
+  postgres:
+    image: postgres:16-alpine
+    container_name: proctor-postgres
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=proctor
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./scripts/init-db.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - proctor-network
+    restart: unless-stopped
+
+  # ==================== Redis ====================
+  redis:
+    image: redis:7-alpine
+    container_name: proctor-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - proctor-network
+    restart: unless-stopped
+
+networks:
+  proctor-network:
+    driver: bridge
+
+volumes:
+  postgres-data:
+  redis-data:

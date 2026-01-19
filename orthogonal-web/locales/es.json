@@ -1,0 +1,150 @@
+{
+  "meta": {
+    "locale": "es-CL",
+    "name": "Español"
+  },
+  "nav": {
+    "products": "SISTEMAS",
+    "manifesto": "MANIFIESTO",
+    "contact": "INICIAR"
+  },
+  "switcher": {
+    "en": "EN_US",
+    "es": "ES_CL",
+    "label": "LANG"
+  },
+  "hero": {
+    "headline": "INTEGRIDAD OPERACIONAL AUTÓNOMA",
+    "subheadline": "DESPLIEGUE AGENTES NO-HUMANOS PARA OPERACIONES FINANCIERAS Y RETAIL",
+    "cta": "EXPLORAR SISTEMAS",
+    "scroll": "SCROLL",
+    "coordinates": {
+      "lat": "34.0522° N",
+      "lng": "118.2437° W"
+    }
+  },
+  "products": {
+    "sectionLabel": "002 / SUITE DE PRODUCTOS",
+    "sectionTitle": "AGENTES DE INTEGRIDAD OPERACIONAL",
+    "sectionDesc": "Agentes autónomos especializados en detectar, prevenir y corregir errores operacionales antes de que impacten su negocio.",
+    "cta": "MÁS INFORMACIÓN →",
+    "proctor": {
+      "name": "PROCTOR",
+      "role": "El Auditor",
+      "headline": "Conciliación Tripartita Automatizada",
+      "valueProp": "Elimina la fuga de capital en Cuentas por Pagar. Conciliación autónoma de Facturas vs Órdenes de Compra vs Recepciones.",
+      "targets": ["CFOs", "Logística", "Comercio Exterior"],
+      "stats": {
+        "matchRate": { "value": "99.7%", "label": "Tasa de Conciliación" },
+        "processing": { "value": "< 200ms", "label": "Procesamiento" },
+        "falsePositives": { "value": "0.02%", "label": "Falsos Positivos" }
+      },
+      "visualLabel": "// LÓGICA DE VALIDACIÓN"
+    },
+    "arbiter": {
+      "name": "ARBITER",
+      "role": "El Juez",
+      "headline": "Integridad de Precios en Tiempo Real",
+      "valueProp": "Prevención de pérdidas en Retail. Bloquea precios erróneos (Underpricing) y colisiones de promociones antes de llegar a caja.",
+      "targets": ["Gerentes E-commerce", "Analistas de Pricing", "Revenue Ops"],
+      "stats": {
+        "detection": { "value": "< 10ms", "label": "Detección" },
+        "accuracy": { "value": "99.9%", "label": "Precisión" },
+        "marginProtected": { "value": "$2.4M", "label": "Margen Protegido" }
+      },
+      "visualLabel": "// DETECCIÓN DE ANOMALÍAS"
+    }
+  },
+  "comparison": {
+    "sectionLabel": "003 / ¿POR QUÉ AGENTES?",
+    "sectionTitle": "EL CASO PARA LA AUTONOMÍA",
+    "sectionDesc": "Comparativa técnica entre métodos tradicionales y agentes autónomos ORTHOGONAL.",
+    "columns": {
+      "metric": "MÉTRICA",
+      "human": "HUMANOS",
+      "rpa": "RPA TRADICIONAL",
+      "orthogonal": "ORTHOGONAL"
+    },
+    "metrics": {
+      "errorRate": {
+        "label": "TASA DE ERROR",
+        "human": "~5%",
+        "rpa": "~1%",
+        "rpaNote": "*Se rompe si cambia el formato",
+        "orthogonal": "<0.1%"
+      },
+      "latency": {
+        "label": "LATENCIA",
+        "human": "4+ hrs",
+        "rpa": "~10 min",
+        "orthogonal": "200ms"
+      },
+      "cost": {
+        "label": "COSTO OPERATIVO",
+        "human": "Alto",
+        "rpa": "Medio",
+        "orthogonal": "Bajo"
+      },
+      "adaptability": {
+        "label": "ADAPTABILIDAD",
+        "human": "Alta",
+        "rpa": "Nula",
+        "orthogonal": "Autónoma"
+      },
+      "scalability": {
+        "label": "ESCALABILIDAD",
+        "human": "Lineal",
+        "rpa": "Alta",
+        "orthogonal": "Infinita"
+      },
+      "availability": {
+        "label": "DISPONIBILIDAD",
+        "human": "8x5",
+        "rpa": "24x7",
+        "rpaNote": "*Con supervisión",
+        "orthogonal": "24x7x365"
+      }
+    },
+    "stats": {
+      "errorReduction": { "value": "97%", "label": "REDUCCIÓN DE ERRORES" },
+      "speedup": { "value": "1200x", "label": "MÁS RÁPIDO QUE HUMANOS" },
+      "savings": { "value": "$2.4M", "label": "AHORRO ANUAL PROMEDIO" }
+    },
+    "notes": [
+      "Los agentes ORTHOGONAL aprenden de cada transacción.",
+      "No requieren reprogramación cuando cambian los formatos.",
+      "Escalabilidad horizontal sin límite de licencias."
+    ]
+  },
+  "manifesto": {
+    "sectionLabel": "004 / MANIFIESTO",
+    "title": "LA ELIMINACIÓN DEL ERROR HUMANO",
+    "subtitle": "Una declaración de perfección operacional",
+    "stats": {
+      "accuracy": "99.97%",
+      "latency": "0.003ms",
+      "errors": "0 ERRORES HUMANOS"
+    },
+    "paragraphs": [
+      "No construimos herramientas. Construimos sistemas cognitivos que vuelven obsoleta la intervención humana en procesos operacionales.",
+      "Cada proceso manual es un pasivo. Cada punto de decisión humana es una falla potencial. Existimos para eliminar esa incertidumbre.",
+      "El futuro de las operaciones no está asistido por máquinas. Está ejecutado por ellas."
+    ],
+    "quote": {
+      "text": "La operación más confiable es aquella donde los humanos son observadores, no participantes.",
+      "author": "— ORTHOGONAL Systems"
+    }
+  },
+  "footer": {
+    "system": "ORTHOGONAL SYSTEMS",
+    "version": "v2.0.1",
+    "status": "ESTADO: OPERACIONAL",
+    "allSystems": "TODOS LOS SISTEMAS NOMINALES",
+    "copyright": "© {year} ORTHOGONAL. Todos los derechos reservados.",
+    "links": {
+      "email": "EMAIL",
+      "linkedin": "LINKEDIN",
+      "github": "GITHUB"
+    }
+  }
+}

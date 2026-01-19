@@ -1,0 +1,186 @@
+# ============================================
+# ORTHOGONAL - Docker Compose Orchestration
+# ============================================
+# "Write Once, Run Anywhere"
+# Usage: docker-compose up -d
+# ============================================
+
+name: orthogonal
+
+services:
+  # ===========================================
+  # DATABASE (PostgreSQL)
+  # ===========================================
+  orthogonal-db:
+    image: postgres:16-alpine
+    container_name: orthogonal-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-orthogonal}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-orthogonal_dev_2026}
+      POSTGRES_DB: ${POSTGRES_DB:-orthogonal}
+    volumes:
+      - orthogonal-db-data:/var/lib/postgresql/data
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    networks:
+      - orthogonal-net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-orthogonal} -d ${POSTGRES_DB:-orthogonal}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  # ===========================================
+  # REDIS (Cache & Rate Limiting)
+  # ===========================================
+  orthogonal-redis:
+    image: redis:7-alpine
+    container_name: orthogonal-redis
+    restart: unless-stopped
+    command: redis-server --appendonly yes --maxmemory 256mb --maxmemory-policy allkeys-lru
+    volumes:
+      - orthogonal-redis-data:/data
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    networks:
+      - orthogonal-net
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ===========================================
+  # BACKEND API (Proctor/Arbiter Platform)
+  # ===========================================
+  orthogonal-api:
+    build:
+      context: ./proctor-core
+      dockerfile: Dockerfile
+    container_name: orthogonal-api
+    restart: unless-stopped
+    environment:
+      # Database
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-orthogonal}:${POSTGRES_PASSWORD:-orthogonal_dev_2026}@orthogonal-db:5432/${POSTGRES_DB:-orthogonal}
+      # Redis
+      REDIS_URL: redis://orthogonal-redis:6379/0
+      # App Config
+      PROCTOR_ENV: ${PROCTOR_ENV:-production}
+      PROCTOR_LOG_LEVEL: ${PROCTOR_LOG_LEVEL:-INFO}
+      # LLM Providers
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY}
+      MISTRAL_API_KEY: ${MISTRAL_API_KEY}
+      GOOGLE_API_KEY: ${GOOGLE_API_KEY}
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+      # Security
+      ADMIN_API_KEY: ${ADMIN_API_KEY}
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY}
+    ports:
+      - "${API_PORT:-8000}:8000"
+    networks:
+      - orthogonal-net
+    depends_on:
+      orthogonal-db:
+        condition: service_healthy
+      orthogonal-redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/v1/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+  # ===========================================
+  # FRONTEND WEB (Next.js)
+  # ===========================================
+  orthogonal-web:
+    build:
+      context: ./orthogonal-web
+      dockerfile: Dockerfile
+    container_name: orthogonal-web
+    restart: unless-stopped
+    environment:
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8000}
+      NODE_ENV: production
+    ports:
+      - "${WEB_PORT:-3000}:3000"
+    networks:
+      - orthogonal-net
+    depends_on:
+      orthogonal-api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:3000"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+
+  # ===========================================
+  # CELERY WORKER (Background Tasks)
+  # ===========================================
+  orthogonal-worker:
+    build:
+      context: ./proctor-core
+      dockerfile: Dockerfile
+    container_name: orthogonal-worker
+    restart: unless-stopped
+    command: celery -A app.core.celery worker --loglevel=info --concurrency=2
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-orthogonal}:${POSTGRES_PASSWORD:-orthogonal_dev_2026}@orthogonal-db:5432/${POSTGRES_DB:-orthogonal}
+      REDIS_URL: redis://orthogonal-redis:6379/0
+      PROCTOR_ENV: ${PROCTOR_ENV:-production}
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY}
+      MISTRAL_API_KEY: ${MISTRAL_API_KEY}
+      GOOGLE_API_KEY: ${GOOGLE_API_KEY}
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+    networks:
+      - orthogonal-net
+    depends_on:
+      orthogonal-db:
+        condition: service_healthy
+      orthogonal-redis:
+        condition: service_healthy
+
+  # ===========================================
+  # CELERY BEAT (Scheduler)
+  # ===========================================
+  orthogonal-scheduler:
+    build:
+      context: ./proctor-core
+      dockerfile: Dockerfile
+    container_name: orthogonal-scheduler
+    restart: unless-stopped
+    command: celery -A app.core.celery beat --loglevel=info
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-orthogonal}:${POSTGRES_PASSWORD:-orthogonal_dev_2026}@orthogonal-db:5432/${POSTGRES_DB:-orthogonal}
+      REDIS_URL: redis://orthogonal-redis:6379/0
+      PROCTOR_ENV: ${PROCTOR_ENV:-production}
+    networks:
+      - orthogonal-net
+    depends_on:
+      orthogonal-db:
+        condition: service_healthy
+      orthogonal-redis:
+        condition: service_healthy
+
+# ===========================================
+# NETWORKS
+# ===========================================
+networks:
+  orthogonal-net:
+    driver: bridge
+    name: orthogonal-net
+
+# ===========================================
+# VOLUMES (Persistent Data)
+# ===========================================
+volumes:
+  orthogonal-db-data:
+    name: orthogonal-db-data
+  orthogonal-redis-data:
+    name: orthogonal-redis-data

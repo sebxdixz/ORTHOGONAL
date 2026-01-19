@@ -1,0 +1,6 @@
+export { Hero } from "./Hero"
+export { ProductShowcase } from "./ProductShowcase"
+export { ComparisonTable } from "./ComparisonTable"
+export { Proctor } from "./Proctor"
+export { Manifesto } from "./Manifesto"
+export { Footer } from "./Footer"

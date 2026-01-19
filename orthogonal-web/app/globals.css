@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* ORTHOGONAL Design System Colors */
+  --color-orthogonal-black: #050505;
+  --color-orthogonal-white: #F0F0F0;
+  --color-orthogonal-steel: #333333;
+  --color-orthogonal-dim: #1A1A1A;
+  --color-orthogonal-error: #FF3333;
+  --color-orthogonal-success: #00FF66;
+  
+  /* Product Accent Colors */
+  --color-orthogonal-amber: #FF9500;
+  --color-orthogonal-amber-dim: #CC7700;
+  --color-orthogonal-cyan: #00D4FF;
+  --color-orthogonal-cyan-dim: #0099BB;
+  
+  /* Semantic Colors */
+  --color-background: #050505;
+  --color-foreground: #F0F0F0;
+  
+  /* Typography */
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-mono);
+  
+  /* Spacing */
+  --spacing-section: 96px;
+  --spacing-block: 64px;
+}
+
+* {
+  border-color: var(--color-orthogonal-steel);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--color-foreground);
+  color: var(--color-background);
+}
+
+/* Terminal Cursor Animation */
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+.cursor-blink {
+  animation: blink 1s step-end infinite;
+}
+
+/* Glitch Effect */
+@keyframes glitch {
+  0%, 100% { transform: translate(0); }
+  20% { transform: translate(-2px, 2px); }
+  40% { transform: translate(2px, -2px); }
+  60% { transform: translate(-1px, -1px); }
+  80% { transform: translate(1px, 1px); }
+}
+
+.glitch-hover:hover {
+  animation: glitch 0.2s ease-in-out;
+}
+
+/* Scanline Effect */
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+/* Grid Pattern Background */
+.grid-pattern {
+  background-image: 
+    linear-gradient(var(--color-orthogonal-steel) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-orthogonal-steel) 1px, transparent 1px);
+  background-size: 50px 50px;
+  opacity: 0.15;
+}

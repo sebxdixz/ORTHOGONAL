@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROCTOR Monthly Report - {{ report_period }}</title>
+    <style>
+        /* ORTHOGONAL PROCTOR Report Styles - Minimalist B/W Corporate */
+        @page {
+            size: A4;
+            margin: 2cm 1.5cm;
+            @bottom-center {
+                content: "Page " counter(page) " of " counter(pages);
+                font-size: 9pt;
+                color: #666;
+            }
+        }
+
+        :root {
+            --brand-dark: #1A1A2E;
+            --brand-accent: #4A90D9;
+            --text-primary: #1A1A2E;
+            --text-secondary: #666666;
+            --border-color: #E0E0E0;
+            --background-light: #F8F9FA;
+            --success: #28A745;
+            --warning: #FFC107;
+            --danger: #DC3545;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            font-size: 10pt;
+            line-height: 1.5;
+            color: var(--text-primary);
+        }
+
+        /* Header */
+        .report-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            border-bottom: 3px solid var(--brand-dark);
+            padding-bottom: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .logo {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-text {
+            font-size: 28pt;
+            font-weight: 700;
+            letter-spacing: 3px;
+            color: var(--brand-dark);
+        }
+
+        .logo-subtitle {
+            font-size: 11pt;
+            letter-spacing: 5px;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+
+        .report-info {
+            text-align: right;
+        }
+
+        .report-info h1 {
+            font-size: 14pt;
+            font-weight: 400;
+            margin: 0;
+            color: var(--text-secondary);
+        }
+
+        .report-info .period {
+            font-size: 20pt;
+            font-weight: 700;
+            margin: 0.25rem 0;
+            color: var(--brand-dark);
+        }
+
+        .report-info .tenant {
+            font-size: 11pt;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        /* Section Headers */
+        h2 {
+            font-size: 14pt;
+            font-weight: 600;
+            color: var(--brand-dark);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.5rem;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            font-size: 9pt;
+            color: var(--text-secondary);
+            margin-top: -0.5rem;
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        /* KPI Grid */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .kpi-card {
+            background: var(--background-light);
+            border: 1px solid var(--border-color);
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .kpi-card.highlight {
+            border-color: var(--brand-dark);
+            border-width: 2px;
+        }
+
+        .kpi-card.alert {
+            border-color: var(--danger);
+            background: #FFF5F5;
+        }
+
+        .kpi-card.success {
+            border-color: var(--success);
+            background: #F0FFF4;
+        }
+
+        .kpi-value {
+            display: block;
+            font-size: 22pt;
+            font-weight: 700;
+            color: var(--brand-dark);
+        }
+
+        .kpi-label {
+            display: block;
+            font-size: 8pt;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 0.25rem;
+        }
+
+        /* Summary Stats */
+        .summary-stats {
+            margin: 1.5rem 0;
+        }
+
+        .summary-stats table {
+            width: 50%;
+        }
+
+        .summary-stats td {
+            padding: 0.4rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .summary-stats td.value {
+            text-align: right;
+            font-weight: 600;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 9pt;
+            margin: 1rem 0;
+        }
+
+        th {
+            background: var(--brand-dark);
+            color: white;
+            padding: 0.6rem 0.5rem;
+            text-align: left;
+            font-weight: 500;
+            font-size: 8pt;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 0.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        tr:nth-child(even) {
+            background: var(--background-light);
+        }
+
+        td.center { text-align: center; }
+        td.right { text-align: right; }
+
+        /* Grade Colors */
+        .grade-A { color: var(--success); font-weight: 700; }
+        .grade-B { color: #17A2B8; font-weight: 600; }
+        .grade-C { color: #FD7E14; font-weight: 600; }
+        .grade-D { color: var(--warning); font-weight: 600; }
+        .grade-F { color: var(--danger); font-weight: 700; }
+
+        /* Discrepancy Section */
+        .discrepancy-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .disc-card {
+            background: var(--background-light);
+            border: 1px solid var(--border-color);
+            padding: 1rem;
+        }
+
+        .disc-type {
+            display: block;
+            font-weight: 600;
+            font-size: 10pt;
+            margin-bottom: 0.5rem;
+            text-transform: capitalize;
+        }
+
+        .disc-stat {
+            display: flex;
+            justify-content: space-between;
+            font-size: 9pt;
+            padding: 0.2rem 0;
+        }
+
+        .disc-stat .label {
+            color: var(--text-secondary);
+        }
+
+        .disc-stat .value {
+            font-weight: 600;
+        }
+
+        /* Footer */
+        .report-footer {
+            margin-top: 3rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            font-size: 7pt;
+            color: var(--text-secondary);
+        }
+
+        .footer-section {
+            flex: 1;
+        }
+
+        .footer-section.center {
+            text-align: center;
+        }
+
+        .footer-section.right {
+            text-align: right;
+        }
+
+        .hash-label {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .hash-value {
+            font-family: 'Courier New', monospace;
+            font-size: 6pt;
+            word-break: break-all;
+            color: var(--brand-dark);
+        }
+
+        .legal-notice {
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 7pt;
+        }
+
+        .copyright {
+            text-align: center;
+            font-size: 8pt;
+            color: var(--text-secondary);
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        /* Page Break */
+        .page-break {
+            page-break-after: always;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="report-header">
+        <div class="logo">
+            <span class="logo-text">ORTHOGONAL</span>
+            <span class="logo-subtitle">PROCTOR</span>
+        </div>
+        <div class="report-info">
+            <h1>Monthly Reconciliation Report</h1>
+            <p class="period">{{ report_period }}</p>
+            <p class="tenant">{{ tenant_name }}</p>
+        </div>
+    </header>
+
+    <!-- Executive Summary -->
+    <section class="executive-summary">
+        <h2>Executive Summary</h2>
+        
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <span class="kpi-value">{{ kpis.total_cases }}</span>
+                <span class="kpi-label">Total Cases</span>
+            </div>
+            <div class="kpi-card highlight">
+                <span class="kpi-value">{{ "%.1f"|format(kpis.match_rate) }}%</span>
+                <span class="kpi-label">Match Rate</span>
+            </div>
+            <div class="kpi-card {% if kpis.match_rate >= 90 %}success{% endif %}">
+                <span class="kpi-value">${{ "{:,.0f}"|format(kpis.total_invoiced) }}</span>
+                <span class="kpi-label">Total Invoiced</span>
+            </div>
+            <div class="kpi-card {% if kpis.variance_rate > 5 %}alert{% endif %}">
+                <span class="kpi-value">${{ "{:,.0f}"|format(kpis.total_variance) }}</span>
+                <span class="kpi-label">Total Variance</span>
+            </div>
+        </div>
+        
+        <div class="summary-stats">
+            <table>
+                <tr>
+                    <td>Auto-Approved</td>
+                    <td class="value">{{ kpis.auto_approved }} ({{ "%.1f"|format(kpis.auto_approval_rate) }}%)</td>
+                </tr>
+                <tr>
+                    <td>Human-Approved</td>
+                    <td class="value">{{ kpis.human_approved }}</td>
+                </tr>
+                <tr>
+                    <td>Rejected</td>
+                    <td class="value">{{ kpis.rejected }}</td>
+                </tr>
+                <tr>
+                    <td>Claims Sent</td>
+                    <td class="value">{{ kpis.claims_sent }}</td>
+                </tr>
+                <tr>
+                    <td>Unique Vendors</td>
+                    <td class="value">{{ kpis.unique_vendors }}</td>
+                </tr>
+                <tr>
+                    <td>Avg. Processing Time</td>
+                    <td class="value">{{ "%.0f"|format(kpis.avg_processing_time_ms) }} ms</td>
+                </tr>
+            </table>
+        </div>
+    </section>
+
+    <!-- Discrepancy Analysis -->
+    <section class="discrepancy-analysis">
+        <h2>Discrepancy Analysis</h2>
+        <p class="section-subtitle">Breakdown of issues identified during reconciliation</p>
+        
+        {% if discrepancy_analysis %}
+        <div class="discrepancy-grid">
+            {% for disc_type, data in discrepancy_analysis.items() %}
+            <div class="disc-card">
+                <span class="disc-type">{{ disc_type | replace('_', ' ') }}</span>
+                <div class="disc-stat">
+                    <span class="label">Occurrences</span>
+                    <span class="value">{{ data.count }}</span>
+                </div>
+                <div class="disc-stat">
+                    <span class="label">Total Impact</span>
+                    <span class="value">${{ "{:,.2f}"|format(data.total_amount) }}</span>
+                </div>
+                <div class="disc-stat">
+                    <span class="label">Avg. Difference</span>
+                    <span class="value">${{ "{:,.2f}"|format(data.avg_amount) }}</span>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p>No discrepancies detected this period. 🎉</p>
+        {% endif %}
+    </section>
+
+    <!-- Vendor Scorecard -->
+    <section class="vendor-scorecard">
+        <h2>Vendor Scorecard</h2>
+        <p class="section-subtitle">Performance metrics by supplier</p>
+        
+        {% if vendors %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Vendor</th>
+                    <th style="text-align: center;">Cases</th>
+                    <th style="text-align: center;">Discrepancies</th>
+                    <th style="text-align: center;">Disc. Rate</th>
+                    <th style="text-align: right;">Total Amount</th>
+                    <th style="text-align: center;">Grade</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for vendor in vendors %}
+                <tr>
+                    <td>{{ vendor.vendor_name or vendor.vendor_code }}</td>
+                    <td class="center">{{ vendor.total_cases }}</td>
+                    <td class="center">{{ vendor.discrepancy_cases }}</td>
+                    <td class="center">{{ "%.1f"|format(vendor.discrepancy_rate) }}%</td>
+                    <td class="right">${{ "{:,.2f}"|format(vendor.total_invoiced) }}</td>
+                    <td class="center grade-{{ vendor.quality_grade }}">{{ vendor.quality_grade }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p>No vendor data available for this period.</p>
+        {% endif %}
+    </section>
+
+    <!-- Footer with Integrity Hash -->
+    <footer class="report-footer">
+        <div class="footer-section">
+            <p><strong>Generated:</strong> {{ generated_at }}</p>
+            <p><strong>Agent:</strong> PROCTOR v{{ agent_version }}</p>
+        </div>
+        <div class="footer-section center">
+            <p class="legal-notice">Official Audit Record</p>
+            <p>This document is for internal use only.</p>
+        </div>
+        <div class="footer-section right">
+            <p class="hash-label">Data Integrity Hash (SHA-256):</p>
+            <p class="hash-value">{{ data_hash[:32] }}</p>
+            <p class="hash-value">{{ data_hash[32:] }}</p>
+        </div>
+    </footer>
+
+    <div class="copyright">
+        © {{ current_year }} ORTHOGONAL. All rights reserved.
+    </div>
+</body>
+</html>

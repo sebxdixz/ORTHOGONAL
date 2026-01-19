@@ -1,0 +1,150 @@
+{
+  "meta": {
+    "locale": "en-US",
+    "name": "English"
+  },
+  "nav": {
+    "products": "SYSTEMS",
+    "manifesto": "MANIFESTO",
+    "contact": "INITIATE"
+  },
+  "switcher": {
+    "en": "EN_US",
+    "es": "ES_CL",
+    "label": "LANG"
+  },
+  "hero": {
+    "headline": "AUTONOMOUS OPERATIONAL INTEGRITY",
+    "subheadline": "DEPLOY NON-HUMAN AGENTS FOR FINANCE & RETAIL OPERATIONS",
+    "cta": "EXPLORE SYSTEMS",
+    "scroll": "SCROLL",
+    "coordinates": {
+      "lat": "34.0522° N",
+      "lng": "118.2437° W"
+    }
+  },
+  "products": {
+    "sectionLabel": "002 / THE PRODUCT SUITE",
+    "sectionTitle": "OPERATIONAL INTEGRITY AGENTS",
+    "sectionDesc": "Autonomous agents specialized in detecting, preventing, and correcting operational errors before they impact your business.",
+    "cta": "LEARN MORE →",
+    "proctor": {
+      "name": "PROCTOR",
+      "role": "The Auditor",
+      "headline": "3-Way Match Automation",
+      "valueProp": "Eliminates capital leakage in Accounts Payable. Autonomous reconciliation of Invoices vs Purchase Orders vs Receipts.",
+      "targets": ["CFOs", "Logistics", "Trade Ops"],
+      "stats": {
+        "matchRate": { "value": "99.7%", "label": "Match Rate" },
+        "processing": { "value": "< 200ms", "label": "Processing" },
+        "falsePositives": { "value": "0.02%", "label": "False Positives" }
+      },
+      "visualLabel": "// VALIDATION LOGIC"
+    },
+    "arbiter": {
+      "name": "ARBITER",
+      "role": "The Judge",
+      "headline": "Real-Time Price Integrity",
+      "valueProp": "Loss prevention in Retail. Blocks erroneous prices (Underpricing) and promotion collisions before they reach checkout.",
+      "targets": ["E-commerce Managers", "Pricing Analysts", "Revenue Ops"],
+      "stats": {
+        "detection": { "value": "< 10ms", "label": "Detection" },
+        "accuracy": { "value": "99.9%", "label": "Accuracy" },
+        "marginProtected": { "value": "$2.4M", "label": "Margin Protected" }
+      },
+      "visualLabel": "// ANOMALY DETECTION"
+    }
+  },
+  "comparison": {
+    "sectionLabel": "003 / WHY AGENTS?",
+    "sectionTitle": "THE CASE FOR AUTONOMY",
+    "sectionDesc": "Technical comparison between traditional methods and ORTHOGONAL autonomous agents.",
+    "columns": {
+      "metric": "METRIC",
+      "human": "HUMANS",
+      "rpa": "TRADITIONAL RPA",
+      "orthogonal": "ORTHOGONAL"
+    },
+    "metrics": {
+      "errorRate": {
+        "label": "ERROR RATE",
+        "human": "~5%",
+        "rpa": "~1%",
+        "rpaNote": "*Breaks if format changes",
+        "orthogonal": "<0.1%"
+      },
+      "latency": {
+        "label": "LATENCY",
+        "human": "4+ hrs",
+        "rpa": "~10 min",
+        "orthogonal": "200ms"
+      },
+      "cost": {
+        "label": "OPERATING COST",
+        "human": "High",
+        "rpa": "Medium",
+        "orthogonal": "Low"
+      },
+      "adaptability": {
+        "label": "ADAPTABILITY",
+        "human": "High",
+        "rpa": "None",
+        "orthogonal": "Autonomous"
+      },
+      "scalability": {
+        "label": "SCALABILITY",
+        "human": "Linear",
+        "rpa": "High",
+        "orthogonal": "Infinite"
+      },
+      "availability": {
+        "label": "AVAILABILITY",
+        "human": "8x5",
+        "rpa": "24x7",
+        "rpaNote": "*With supervision",
+        "orthogonal": "24x7x365"
+      }
+    },
+    "stats": {
+      "errorReduction": { "value": "97%", "label": "ERROR REDUCTION" },
+      "speedup": { "value": "1200x", "label": "FASTER THAN HUMANS" },
+      "savings": { "value": "$2.4M", "label": "AVG ANNUAL SAVINGS" }
+    },
+    "notes": [
+      "ORTHOGONAL agents learn from every transaction.",
+      "No reprogramming required when formats change.",
+      "Horizontal scalability with no license limits."
+    ]
+  },
+  "manifesto": {
+    "sectionLabel": "004 / MANIFESTO",
+    "title": "THE ELIMINATION OF HUMAN ERROR",
+    "subtitle": "A declaration of operational perfection",
+    "stats": {
+      "accuracy": "99.97%",
+      "latency": "0.003ms",
+      "errors": "0 HUMAN ERRORS"
+    },
+    "paragraphs": [
+      "We do not build tools. We build cognitive systems that render human intervention obsolete in operational processes.",
+      "Every manual process is a liability. Every human decision point is a potential failure. We exist to eliminate that uncertainty.",
+      "The future of operations is not assisted by machines. It is executed by them."
+    ],
+    "quote": {
+      "text": "The most reliable operation is one where humans are observers, not participants.",
+      "author": "— ORTHOGONAL Systems"
+    }
+  },
+  "footer": {
+    "system": "ORTHOGONAL SYSTEMS",
+    "version": "v2.0.1",
+    "status": "STATUS: OPERATIONAL",
+    "allSystems": "ALL SYSTEMS NOMINAL",
+    "copyright": "© {year} ORTHOGONAL. All rights reserved.",
+    "links": {
+      "email": "EMAIL",
+      "linkedin": "LINKEDIN",
+      "github": "GITHUB"
+    }
+  }
+}

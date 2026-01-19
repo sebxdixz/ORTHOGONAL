@@ -1,0 +1,61 @@
+{
+  "invoice_number": "INV-2024002",
+  "vendor_id": "VENDOR-001",
+  "vendor_name": "Acme Supplies Inc.",
+  "vendor_email": "billing@acme-supplies.com",
+  "issue_date": "2024-01-16",
+  "due_date": "2024-02-15",
+  "currency": "USD",
+  "line_items": [
+    {
+      "sku": "SKU-A001",
+      "description": "Industrial Widget Type A",
+      "quantity": 110,
+      "unit_price": "25.00",
+      "total": "2750.00",
+      "_comment": "DISCREPANCY: PO has quantity 100"
+    },
+    {
+      "sku": "SKU-B002",
+      "description": "Industrial Widget Type B",
+      "quantity": 50,
+      "unit_price": "48.00",
+      "total": "2400.00",
+      "_comment": "DISCREPANCY: PO has unit_price 45.00"
+    },
+    {
+      "sku": "SKU-C003",
+      "description": "Premium Connector Set",
+      "quantity": 200,
+      "unit_price": "12.50",
+      "total": "2500.00"
+    }
+  ],
+  "subtotal": "7650.00",
+  "tax_rate": "0.00",
+  "tax": "0.00",
+  "total": "7650.00",
+  "po_reference": "PO-2024001",
+  "notes": "Price adjustment applied per verbal agreement",
+  "_test_info": {
+    "expected_discrepancies": [
+      {
+        "type": "quantity_mismatch",
+        "sku": "SKU-A001",
+        "expected": 100,
+        "actual": 110
+      },
+      {
+        "type": "price_mismatch",
+        "sku": "SKU-B002",
+        "expected": "45.00",
+        "actual": "48.00"
+      },
+      {
+        "type": "total_mismatch",
+        "expected": "7250.00",
+        "actual": "7650.00"
+      }
+    ]
+  }
+}
